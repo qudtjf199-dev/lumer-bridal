@@ -19,7 +19,7 @@ var MENU = [
   { name: "캐모마일",   temps: ["HOT", "ICE"] },
   { name: "페퍼민트",   temps: ["HOT", "ICE"] },
   { name: "오렌지주스", temps: ["ICE"] },
-  { name: "물",         temps: [] }
+  { name: "물",         temps: ["HOT", "ICE"], labels: { HOT: "따뜻한 물", ICE: "차가운 물" } }
 ];
 // ====================================
 if (new URLSearchParams(location.search).get("k") !== KEY) {
@@ -28,43 +28,60 @@ if (new URLSearchParams(location.search).get("k") !== KEY) {
   document.documentElement.className = "ok";
 }
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Montserrat:wght@600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fbfaf8;--ink:#222;--sub:#8b8680;--line:#dcd7d0;--serif:"Cormorant Garamond","Noto Serif KR",Georgia,"Apple SD Gothic Neo",serif;--sans:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",-apple-system,sans-serif}
+:root{--ink:#111;--sub:#8a8a87;--line:#e3e3e0;--panel:#f6f6f4;--edge:#d3d3cf;
+--en:"Inter","Helvetica Neue",Arial,sans-serif;--logo:"Montserrat","Inter",Arial,sans-serif;--ko:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;padding:env(safe-area-inset-top,0) 0 calc(88px + env(safe-area-inset-bottom,0))}
-header{text-align:center;padding:44px 20px 28px}
-header h1{margin:0;font-family:var(--serif);font-weight:500;font-size:24px;letter-spacing:.32em;padding-left:.32em}
-header p{margin:10px 0 0;font-size:12px;letter-spacing:.14em;color:var(--sub)}
-main{max-width:480px;margin:0 auto;padding:0 24px}
-.label{font-family:var(--serif);font-size:15px;letter-spacing:.12em;color:var(--sub);padding:0 0 12px;border-bottom:1px solid var(--ink)}
-.item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 0;border-bottom:1px solid var(--line)}
-.name{font-size:16px;font-weight:400;letter-spacing:.02em}
-.temps{margin-top:10px;display:flex;gap:16px}
-.temps button{border:0;background:none;padding:2px 0;font-family:var(--serif);font-size:14px;letter-spacing:.16em;color:var(--sub);border-bottom:1px solid transparent;cursor:pointer}
-.temps button.on{color:var(--ink);border-bottom-color:var(--ink)}
-.fixed{margin-top:10px;font-family:var(--serif);font-size:14px;letter-spacing:.16em;color:var(--sub)}
-.step{display:flex;align-items:center;gap:6px}
-.step button{width:38px;height:38px;border:1px solid var(--line);background:none;color:var(--ink);font-size:18px;font-weight:300;cursor:pointer}
-.step span{min-width:30px;text-align:center;font-family:var(--serif);font-size:18px}
-.err{text-align:center;font-size:12px;color:#a4524d;min-height:18px;margin-top:18px}
-.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 24px calc(12px + env(safe-area-inset-bottom,0));background:var(--bg);border-top:1px solid var(--line)}
-.bar button{display:block;width:100%;max-width:480px;margin:0 auto;border:0;background:var(--ink);color:#fff;font-family:var(--serif);font-size:15px;letter-spacing:.24em;padding:16px;cursor:pointer}
-.bar button:disabled{background:#c9c4bd;cursor:default}
-#done{display:none;text-align:center;padding:90px 24px}
-#done h2{margin:0;font-family:var(--serif);font-weight:500;font-size:26px;letter-spacing:.24em;padding-left:.24em}
-#done p{margin:18px 0 0;font-size:14px;line-height:1.9;color:var(--sub);white-space:pre-line}
-#done button{margin-top:36px;border:1px solid var(--ink);background:none;color:var(--ink);font-family:var(--serif);font-size:14px;letter-spacing:.2em;padding:13px 26px;cursor:pointer}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--en),var(--ko);padding:env(safe-area-inset-top,0) 0 calc(104px + env(safe-area-inset-bottom,0))}
+header{text-align:center;padding:46px 16px 24px;border-bottom:1px solid var(--line)}
+header h1{margin:0;font-family:var(--logo);font-weight:700;font-size:21px;letter-spacing:.42em;padding-left:.42em}
+.head{text-align:center;padding:44px 0 34px}
+.eyebrow{font-size:12px;letter-spacing:.4em;padding-left:.4em;color:var(--sub);font-weight:500}
+.title{margin-top:10px;font-size:20px;font-weight:500;letter-spacing:.28em;padding-left:.28em}
+main{max-width:520px;margin:0 auto;padding:0 20px}
+.list{border-top:1.5px solid var(--ink)}
+.item{padding:22px 4px;border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.name{font-family:var(--ko);font-size:17px;font-weight:700}
+.step{display:flex;align-items:center}
+.step button{width:38px;height:38px;border:1px solid var(--edge);background:#fff;color:var(--ink);font-size:18px;font-family:var(--en);cursor:pointer}
+.step span{min-width:36px;text-align:center;font-family:var(--logo);font-size:16px;font-weight:600}
+.opts{display:flex;gap:8px;margin-top:16px}
+.opt{flex:1;height:46px;border:1px solid var(--edge);background:var(--panel);color:var(--sub);font-family:var(--en);font-size:13px;font-weight:500;letter-spacing:.32em;text-indent:.32em;cursor:pointer}
+.opt.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.opt.lock{cursor:default}
+.note{margin-top:30px}
+.note label{display:block;font-family:var(--ko);font-size:12px;color:var(--sub);margin:0 2px 8px}
+.note input{width:100%;height:44px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-family:var(--ko);font-size:16px;padding:0 12px;border-radius:0;outline:none}
+.note input:focus{border-color:var(--ink)}
+.err{text-align:center;font-family:var(--ko);font-size:12px;color:#a4524d;min-height:18px;margin-top:18px}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 20px calc(12px + env(safe-area-inset-bottom,0));background:#fff;border-top:1px solid var(--line)}
+.bar button{display:block;width:100%;max-width:520px;margin:0 auto;border:0;background:var(--ink);color:#fff;font-family:var(--logo);font-weight:600;font-size:14px;letter-spacing:.35em;text-indent:.35em;padding:17px;cursor:pointer}
+.bar button:disabled{background:#cfcfcb;cursor:default}
+#done{display:none;text-align:center;padding:96px 24px}
+#done h2{margin:0;font-family:var(--logo);font-weight:700;font-size:22px;letter-spacing:.4em;padding-left:.4em}
+#done p{margin:22px 0 0;font-family:var(--ko);font-size:14px;line-height:1.9;color:var(--sub);white-space:pre-line}
+#done button{margin-top:38px;border:1px solid var(--ink);background:#fff;color:var(--ink);font-family:var(--logo);font-weight:600;font-size:13px;letter-spacing:.3em;text-indent:.3em;padding:14px 28px;cursor:pointer}
 </style>
 </head>
 <body>
 <header>
   <h1>LUMER BRIDAL</h1>
-  <p>루메르 브라이덜 · 음료 주문</p>
 </header>
 
 <main id="order">
-  <div class="label">Drink — 음료</div>
-  <div id="list"></div>
+  <div class="head">
+    <div class="eyebrow">DRINK — MENU</div>
+    <div class="title">DRINK ORDER</div>
+  </div>
+  <div class="list" id="list"></div>
+  <div class="note">
+    <label for="memo">요청사항 (선택)</label>
+    <input id="memo" maxlength="60" autocomplete="off" placeholder="예) 샷 연하게">
+  </div>
   <div class="err" id="err"></div>
 </main>
 
@@ -77,7 +94,7 @@ main{max-width:480px;margin:0 auto;padding:0 24px}
 <div class="bar" id="bar"><button id="send" disabled>ORDER</button></div>
 
 <script>
-var state = MENU.map(function (m) { return { qty: 0, temp: m.temps.length ? m.temps[m.temps.length - 1] : "" }; });
+var state = MENU.map(function (m) { return { qty: 0, temp: m.temps[m.temps.length - 1] }; });
 var $ = function (id) { return document.getElementById(id); };
 
 function render() {
@@ -85,23 +102,9 @@ function render() {
   list.textContent = "";
   MENU.forEach(function (m, i) {
     var item = document.createElement("div"); item.className = "item";
-    var left = document.createElement("div");
+
+    var top = document.createElement("div"); top.className = "top";
     var nm = document.createElement("div"); nm.className = "name"; nm.textContent = m.name;
-    left.appendChild(nm);
-    if (m.temps.length > 1) {
-      var t = document.createElement("div"); t.className = "temps";
-      m.temps.forEach(function (v) {
-        var b = document.createElement("button");
-        b.textContent = v;
-        if (state[i].temp === v) b.className = "on";
-        b.onclick = function () { state[i].temp = v; render(); };
-        t.appendChild(b);
-      });
-      left.appendChild(t);
-    } else if (m.temps.length === 1) {
-      var f = document.createElement("div"); f.className = "fixed"; f.textContent = m.temps[0] + " ONLY";
-      left.appendChild(f);
-    }
     var step = document.createElement("div"); step.className = "step";
     var minus = document.createElement("button"); minus.textContent = "−";
     var q = document.createElement("span"); q.textContent = state[i].qty;
@@ -109,7 +112,22 @@ function render() {
     minus.onclick = function () { if (state[i].qty > 0) { state[i].qty--; render(); } };
     plus.onclick = function () { if (state[i].qty < 9) { state[i].qty++; render(); } };
     step.appendChild(minus); step.appendChild(q); step.appendChild(plus);
-    item.appendChild(left); item.appendChild(step);
+    top.appendChild(nm); top.appendChild(step);
+    item.appendChild(top);
+
+    var opts = document.createElement("div"); opts.className = "opts";
+    m.temps.forEach(function (v) {
+      var b = document.createElement("button");
+      b.textContent = m.temps.length === 1 ? v + " ONLY" : v;
+      if (m.temps.length === 1) {
+        b.className = "opt on lock";
+      } else {
+        b.className = "opt" + (state[i].temp === v ? " on" : "");
+        b.onclick = function () { state[i].temp = v; render(); };
+      }
+      opts.appendChild(b);
+    });
+    item.appendChild(opts);
     list.appendChild(item);
   });
   var total = state.reduce(function (s, x) { return s + x.qty; }, 0);
@@ -121,15 +139,18 @@ function lines() {
   var out = [];
   MENU.forEach(function (m, i) {
     if (state[i].qty < 1) return;
-    var prefix = state[i].temp === "HOT" ? "핫 " : state[i].temp === "ICE" ? "아이스 " : "";
-    out.push("• " + prefix + m.name + " × " + state[i].qty);
+    var t = state[i].temp, label;
+    if (m.labels && m.labels[t]) label = m.labels[t];
+    else label = (t === "HOT" ? "핫 " : "아이스 ") + m.name;
+    out.push("• " + label + " × " + state[i].qty);
   });
   return out;
 }
 
 $("send").onclick = function () {
   var err = $("err"); err.textContent = "";
-  var body = lines().join("\n");
+  var memo = $("memo").value.trim();
+  var body = lines().join("\n") + (memo ? "\n\n요청: " + memo : "");
   var btn = $("send"); btn.disabled = true; btn.textContent = "SENDING…";
   fetch("https://ntfy.sh/", {
     method: "POST",
@@ -148,6 +169,7 @@ $("send").onclick = function () {
 
 $("again").onclick = function () {
   state.forEach(function (s) { s.qty = 0; });
+  $("memo").value = "";
   $("done").style.display = "none"; $("order").style.display = "block"; $("bar").style.display = "block";
   render();
 };
