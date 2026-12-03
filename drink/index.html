@@ -155,7 +155,7 @@ $("send").onclick = function () {
     body: JSON.stringify({ topic: TOPIC, title: "☕ 음료 주문", message: body, tags: ["coffee"], priority: 4 })
   }).then(function (res) {
     if (!res.ok) throw new Error(res.status);
-    $("sum").textContent = "주문이 접수되었습니다.\n잠시만 기다려주세요.\n\n" + body;
+    $("sum").textContent = "주문이 접수되었습니다.\n잠시만 기다려주세요🙏🏻\n\n" + body;
     $("order").style.display = "none"; $("bar").style.display = "none"; $("done").style.display = "block";
     window.scrollTo(0, 0);
   }).catch(function () {
