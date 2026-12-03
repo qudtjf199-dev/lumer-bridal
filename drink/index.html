@@ -132,19 +132,6 @@ function render() {
   $("send").textContent = total ? "ORDER · " + total : "ORDER";
 }
 
-function lines() {
-  var out = [];
-  MENU.forEach(function (m, i) {
-    m.temps.forEach(function (t) {
-      var n = state[i][t];
-      if (n < 1) return;
-      var label = (m.labels && m.labels[t]) ? m.labels[t] : (t === "HOT" ? "핫 " : "아이스 ") + m.name;
-      out.push("• " + label + " × " + n);
-    });
-  });
-  return out;
-}
-
 function summary() {
   var out = [];
   MENU.forEach(function (m, i) {
@@ -160,8 +147,7 @@ function summary() {
 $("send").onclick = function () {
   var err = $("err"); err.textContent = "";
   var memo = $("memo").value.trim();
-  var body = lines().join("\n") + (memo ? "\n\n요청: " + memo : "");
-  var sumText = summary().join("\n") + (memo ? "\n\n요청: " + memo : "");
+  var body = summary().join("\n") + (memo ? "\n\n요청: " + memo : "");
   var btn = $("send"); btn.disabled = true; btn.textContent = "SENDING…";
   fetch("https://ntfy.sh/", {
     method: "POST",
@@ -169,7 +155,7 @@ $("send").onclick = function () {
     body: JSON.stringify({ topic: TOPIC, title: "☕ 음료 주문", message: body, tags: ["coffee"], priority: 4 })
   }).then(function (res) {
     if (!res.ok) throw new Error(res.status);
-    $("sum").textContent = "주문이 접수되었습니다.\n잠시만 기다려주세요.\n\n" + sumText;
+    $("sum").textContent = "주문이 접수되었습니다.\n잠시만 기다려주세요.\n\n" + body;
     $("order").style.display = "none"; $("bar").style.display = "none"; $("done").style.display = "block";
     window.scrollTo(0, 0);
   }).catch(function () {
