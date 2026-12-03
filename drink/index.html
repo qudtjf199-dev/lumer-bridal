@@ -32,44 +32,45 @@ if (new URLSearchParams(location.search).get("k") !== KEY) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Montserrat:wght@600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#111;--sub:#8a8a87;--line:#e3e3e0;--panel:#f6f6f4;--edge:#d3d3cf;
+:root{--ink:#111;--sub:#9a9a96;--line:#e8e8e5;--panel:#f8f8f6;--edge:#dcdcd8;
 --en:"Inter","Helvetica Neue",Arial,sans-serif;--logo:"Montserrat","Inter",Arial,sans-serif;--ko:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:#fff;color:var(--ink);font-family:var(--en),var(--ko);padding:env(safe-area-inset-top,0) 0 calc(104px + env(safe-area-inset-bottom,0))}
-header{text-align:center;padding:46px 16px 24px;border-bottom:1px solid var(--line)}
-header h1{margin:0;font-family:var(--logo);font-weight:700;font-size:21px;letter-spacing:.42em;padding-left:.42em}
-.head{text-align:center;padding:44px 0 34px}
-.eyebrow{font-size:12px;letter-spacing:.4em;padding-left:.4em;color:var(--sub);font-weight:500}
-.title{margin-top:10px;font-size:20px;font-weight:500;letter-spacing:.28em;padding-left:.28em}
-main{max-width:520px;margin:0 auto;padding:0 20px}
-.list{border-top:1.5px solid var(--ink)}
-.item{padding:22px 4px;border-bottom:1px solid var(--line)}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.name{font-family:var(--ko);font-size:17px;font-weight:700}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--en),var(--ko);padding:env(safe-area-inset-top,0) 0 calc(84px + env(safe-area-inset-bottom,0))}
+header{text-align:center;padding:30px 16px 20px;border-bottom:1px solid var(--line)}
+header a{color:var(--ink);text-decoration:none;display:inline-block}
+header h1{margin:0;font-family:var(--logo);font-weight:700;font-size:14px;letter-spacing:.46em;padding-left:.46em}
+.head{text-align:center;padding:34px 0 26px}
+.eyebrow{font-size:10px;letter-spacing:.4em;padding-left:.4em;color:var(--sub);font-weight:500}
+.title{margin-top:8px;font-size:13px;font-weight:500;letter-spacing:.3em;padding-left:.3em}
+main{max-width:440px;margin:0 auto;padding:0 28px}
+.list{border-top:1px solid var(--ink)}
+.item{padding:16px 2px;border-bottom:1px solid var(--line)}
+.name{font-family:var(--ko);font-size:14px;font-weight:500;letter-spacing:.02em}
+.opts{display:flex;gap:6px;margin-top:12px}
+.opt{flex:1;display:flex;align-items:center;justify-content:space-between;height:42px;padding:0 6px 0 12px;border:1px solid var(--edge);background:var(--panel)}
+.opt .lb{font-family:var(--en);font-size:10px;font-weight:500;letter-spacing:.3em;color:var(--sub)}
+.opt.on{background:#fff;border-color:var(--ink)}
+.opt.on .lb{color:var(--ink)}
 .step{display:flex;align-items:center}
-.step button{width:38px;height:38px;border:1px solid var(--edge);background:#fff;color:var(--ink);font-size:18px;font-family:var(--en);cursor:pointer}
-.step span{min-width:36px;text-align:center;font-family:var(--logo);font-size:16px;font-weight:600}
-.opts{display:flex;gap:8px;margin-top:16px}
-.opt{flex:1;height:46px;border:1px solid var(--edge);background:var(--panel);color:var(--sub);font-family:var(--en);font-size:13px;font-weight:500;letter-spacing:.32em;text-indent:.32em;cursor:pointer}
-.opt.on{background:var(--ink);border-color:var(--ink);color:#fff}
-.opt.lock{cursor:default}
-.note{margin-top:30px}
-.note label{display:block;font-family:var(--ko);font-size:12px;color:var(--sub);margin:0 2px 8px}
-.note input{width:100%;height:44px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-family:var(--ko);font-size:16px;padding:0 12px;border-radius:0;outline:none}
+.step button{width:30px;height:30px;border:1px solid var(--edge);background:#fff;color:var(--ink);font-size:14px;font-weight:300;font-family:var(--en);cursor:pointer;padding:0}
+.step span{min-width:26px;text-align:center;font-family:var(--logo);font-size:12px;font-weight:600}
+.note{margin-top:26px}
+.note label{display:block;font-family:var(--ko);font-size:11px;color:var(--sub);margin:0 1px 7px}
+.note input{width:100%;height:38px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-family:var(--ko);font-size:16px;padding:0 11px;border-radius:0;outline:none}
 .note input:focus{border-color:var(--ink)}
-.err{text-align:center;font-family:var(--ko);font-size:12px;color:#a4524d;min-height:18px;margin-top:18px}
-.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 20px calc(12px + env(safe-area-inset-bottom,0));background:#fff;border-top:1px solid var(--line)}
-.bar button{display:block;width:100%;max-width:520px;margin:0 auto;border:0;background:var(--ink);color:#fff;font-family:var(--logo);font-weight:600;font-size:14px;letter-spacing:.35em;text-indent:.35em;padding:17px;cursor:pointer}
-.bar button:disabled{background:#cfcfcb;cursor:default}
-#done{display:none;text-align:center;padding:96px 24px}
-#done h2{margin:0;font-family:var(--logo);font-weight:700;font-size:22px;letter-spacing:.4em;padding-left:.4em}
-#done p{margin:22px 0 0;font-family:var(--ko);font-size:14px;line-height:1.9;color:var(--sub);white-space:pre-line}
-#done button{margin-top:38px;border:1px solid var(--ink);background:#fff;color:var(--ink);font-family:var(--logo);font-weight:600;font-size:13px;letter-spacing:.3em;text-indent:.3em;padding:14px 28px;cursor:pointer}
+.err{text-align:center;font-family:var(--ko);font-size:11px;color:#a4524d;min-height:16px;margin-top:16px}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:10px 28px calc(10px + env(safe-area-inset-bottom,0));background:#fff;border-top:1px solid var(--line)}
+.bar button{display:block;width:100%;max-width:440px;margin:0 auto;border:0;background:var(--ink);color:#fff;font-family:var(--logo);font-weight:600;font-size:11px;letter-spacing:.34em;text-indent:.34em;padding:14px;cursor:pointer}
+.bar button:disabled{background:#d4d4d0;cursor:default}
+#done{display:none;text-align:center;padding:80px 24px}
+#done h2{margin:0;font-family:var(--logo);font-weight:700;font-size:15px;letter-spacing:.42em;padding-left:.42em}
+#done p{margin:20px 0 0;font-family:var(--ko);font-size:13px;line-height:1.9;color:var(--sub);white-space:pre-line}
+#done button{margin-top:32px;border:1px solid var(--ink);background:#fff;color:var(--ink);font-family:var(--logo);font-weight:600;font-size:10px;letter-spacing:.3em;text-indent:.3em;padding:12px 24px;cursor:pointer}
 </style>
 </head>
 <body>
 <header>
-  <h1>LUMER BRIDAL</h1>
+  <a href="/" aria-label="LUMER BRIDAL 홈"><h1>LUMER BRIDAL</h1></a>
 </header>
 
 <main id="order">
@@ -94,7 +95,7 @@ main{max-width:520px;margin:0 auto;padding:0 20px}
 <div class="bar" id="bar"><button id="send" disabled>ORDER</button></div>
 
 <script>
-var state = MENU.map(function (m) { return { qty: 0, temp: m.temps[m.temps.length - 1] }; });
+var state = MENU.map(function (m) { var o = {}; m.temps.forEach(function (t) { o[t] = 0; }); return o; });
 var $ = function (id) { return document.getElementById(id); };
 
 function render() {
@@ -102,35 +103,30 @@ function render() {
   list.textContent = "";
   MENU.forEach(function (m, i) {
     var item = document.createElement("div"); item.className = "item";
-
-    var top = document.createElement("div"); top.className = "top";
     var nm = document.createElement("div"); nm.className = "name"; nm.textContent = m.name;
-    var step = document.createElement("div"); step.className = "step";
-    var minus = document.createElement("button"); minus.textContent = "−";
-    var q = document.createElement("span"); q.textContent = state[i].qty;
-    var plus = document.createElement("button"); plus.textContent = "+";
-    minus.onclick = function () { if (state[i].qty > 0) { state[i].qty--; render(); } };
-    plus.onclick = function () { if (state[i].qty < 9) { state[i].qty++; render(); } };
-    step.appendChild(minus); step.appendChild(q); step.appendChild(plus);
-    top.appendChild(nm); top.appendChild(step);
-    item.appendChild(top);
+    item.appendChild(nm);
 
     var opts = document.createElement("div"); opts.className = "opts";
-    m.temps.forEach(function (v) {
-      var b = document.createElement("button");
-      b.textContent = m.temps.length === 1 ? v + " ONLY" : v;
-      if (m.temps.length === 1) {
-        b.className = "opt on lock";
-      } else {
-        b.className = "opt" + (state[i].temp === v ? " on" : "");
-        b.onclick = function () { state[i].temp = v; render(); };
-      }
-      opts.appendChild(b);
+    m.temps.forEach(function (t) {
+      var qty = state[i][t];
+      var box = document.createElement("div"); box.className = "opt" + (qty > 0 ? " on" : "");
+      var lb = document.createElement("span"); lb.className = "lb";
+      lb.textContent = m.temps.length === 1 ? t + " ONLY" : t;
+      var step = document.createElement("div"); step.className = "step";
+      var minus = document.createElement("button"); minus.textContent = "−";
+      var q = document.createElement("span"); q.textContent = qty;
+      var plus = document.createElement("button"); plus.textContent = "+";
+      minus.onclick = function () { if (state[i][t] > 0) { state[i][t]--; render(); } };
+      plus.onclick = function () { if (state[i][t] < 9) { state[i][t]++; render(); } };
+      step.appendChild(minus); step.appendChild(q); step.appendChild(plus);
+      box.appendChild(lb); box.appendChild(step);
+      opts.appendChild(box);
     });
     item.appendChild(opts);
     list.appendChild(item);
   });
-  var total = state.reduce(function (s, x) { return s + x.qty; }, 0);
+  var total = 0;
+  state.forEach(function (o) { for (var t in o) total += o[t]; });
   $("send").disabled = total === 0;
   $("send").textContent = total ? "ORDER · " + total : "ORDER";
 }
@@ -138,11 +134,12 @@ function render() {
 function lines() {
   var out = [];
   MENU.forEach(function (m, i) {
-    if (state[i].qty < 1) return;
-    var t = state[i].temp, label;
-    if (m.labels && m.labels[t]) label = m.labels[t];
-    else label = (t === "HOT" ? "핫 " : "아이스 ") + m.name;
-    out.push("• " + label + " × " + state[i].qty);
+    m.temps.forEach(function (t) {
+      var n = state[i][t];
+      if (n < 1) return;
+      var label = (m.labels && m.labels[t]) ? m.labels[t] : (t === "HOT" ? "핫 " : "아이스 ") + m.name;
+      out.push("• " + label + " × " + n);
+    });
   });
   return out;
 }
@@ -168,7 +165,7 @@ $("send").onclick = function () {
 };
 
 $("again").onclick = function () {
-  state.forEach(function (s) { s.qty = 0; });
+  state.forEach(function (o) { for (var t in o) o[t] = 0; });
   $("memo").value = "";
   $("done").style.display = "none"; $("order").style.display = "block"; $("bar").style.display = "block";
   render();
