@@ -186,9 +186,13 @@ function won(n) { return Number(n).toLocaleString("ko-KR") + "원"; }
 (function () {
   var KEY = "lumer_sale_ok";
 
-  function sig() { var h = 5381, t = "pw:" + PASSWORD; for (var i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return String(h); }
-  function unlocked() { try { return localStorage.getItem(KEY) === sig(); } catch (e) { return false; } }
-  function setUnlocked() { try { localStorage.setItem(KEY, sig()); } catch (e) {} }
+  // 잠금 해제 상태는 이 화면(메모리)에만 보관합니다. 로고를 눌러 나갔다 오거나, 새 탭·새로고침으로 들어오면 항상 비밀번호를 다시 묻습니다.
+  var OPEN = false;
+  try { localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); } catch (e) {}
+  function unlocked() { return OPEN; }
+  function setUnlocked() { OPEN = true; }
+  // 뒤로가기 등으로 저장된 화면이 그대로 복원되면 새로 불러와서 잠금 상태로 되돌립니다.
+  window.addEventListener("pageshow", function (e) { if (e.persisted) location.reload(); });
 
   function tryEnter() {
     if ($("pw").value.trim() === PASSWORD) { setUnlocked(); $("gerr").textContent = ""; route(); }
