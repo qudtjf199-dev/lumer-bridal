@@ -17,6 +17,7 @@ html.ok{visibility:visible}
 // ===== 설정: 여기만 수정하세요 =====
 var KEY = "7f3a9c";                              // QR 주소 뒤에 붙는 ?k=값 (바꿔도 됨)
 var TOPIC = "lumer-drink-pi73g2xt3khjku";    // 사장님 ntfy 앱에서 구독할 주소
+var DISCORD = "https://discord.com/api/webhooks/1584112840003035248/I7wa4e0prGFpWOrMxZyG1x3jO4ioOgctlTTSNaYukbMu5TG3yVP1iL4lElp_SGUCKUHU";  // 디스코드 웹후크 (주문 알림이 여기로 전송됨)
 var MENU = [
   { name: "아메리카노", temps: ["HOT", "ICE"] },
   { name: "캐모마일",   temps: ["HOT", "ICE"] },
@@ -152,20 +153,47 @@ $("send").onclick = function () {
   var memo = $("memo").value.trim();
   var body = summary().join("\n") + (memo ? "\n\n요청: " + memo : "");
   var btn = $("send"); btn.disabled = true; btn.textContent = "SENDING…";
-  // 사전 확인(preflight)이 필요 없는 단순 요청으로 전송 (확장프로그램/네트워크 영향 최소화)
-  var url = "https://ntfy.sh/" + encodeURIComponent(TOPIC) +
-    "?title=" + encodeURIComponent("☕ 음료 주문") + "&priority=4&tags=coffee";
-  var fail = function (why) {
-    err.textContent = "전송에 실패했습니다. 직원에게 말씀해 주세요. (" + why + ")";
-    render();
-  };
-  fetch(url, { method: "POST", body: body }).then(function (res) {
-    if (!res.ok) { fail("HTTP " + res.status); return; }
+  var sent = false, pending = 0, reasons = [];
+  var done = function () {
+    if (sent) return; sent = true;
     $("sum").textContent = "주문이 접수되었습니다.\n잠시만 기다려주세요🙏🏻\n\n" + body;
     $("order").style.display = "none"; $("bar").style.display = "none"; $("done").style.display = "block";
     window.scrollTo(0, 0);
-  }).catch(function (e) {
-    fail("네트워크 " + (e && e.name ? e.name : "오류"));
+  };
+  var failed = function (name, why) {
+    reasons.push(name + " " + why);
+    if (--pending === 0 && !sent) {
+      err.textContent = "전송에 실패했습니다. 직원에게 말씀해 주세요. (" + reasons.join(" / ") + ")";
+      render();
+    }
+  };
+  var attempt = function (name, req) {
+    pending++;
+    req().then(function (res) {
+      if (res.ok) done(); else failed(name, "HTTP " + res.status);
+    }).catch(function (e) {
+      failed(name, "네트워크 " + (e && e.name ? e.name : "오류"));
+    });
+  };
+
+  // 1) 디스코드로 전송
+  if (DISCORD) {
+    attempt("디스코드", function () {
+      return fetch(DISCORD, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          username: "루메르 음료주문",
+          content: "☕ **음료 주문**\n" + body,
+          allowed_mentions: { parse: [] }
+        })
+      });
+    });
+  }
+  // 2) ntfy로도 같이 전송 (하나라도 성공하면 접수 처리)
+  attempt("ntfy", function () {
+    return fetch("https://ntfy.sh/" + encodeURIComponent(TOPIC) +
+      "?title=" + encodeURIComponent("☕ 음료 주문") + "&priority=4&tags=coffee", { method: "POST", body: body });
   });
 };
 
@@ -198,6 +226,7 @@ if (new URLSearchParams(location.search).get("debug") === "1") {
   test("1 ntfy.sh 상태확인", "https://ntfy.sh/v1/health")
     .then(function () { return test("2 ntfy.sh 접속(no-cors)", "https://ntfy.sh/v1/health", { mode: "no-cors" }); })
     .then(function () { return test("3 ntfy.sh 테스트 전송", "https://ntfy.sh/" + encodeURIComponent(TOPIC) + "?title=" + encodeURIComponent("진단 테스트"), { method: "POST", body: "테스트 메시지" }); })
+    .then(function () { return test("4a 디스코드 웹후크 확인", DISCORD); })
     .then(function () { return test("4 discord.com 접속", "https://discord.com/api/v10/gateway", { mode: "no-cors" }); })
     .then(function () { return test("5 api.telegram.org 접속", "https://api.telegram.org/", { mode: "no-cors" }); })
     .then(function () { return test("6 google 접속", "https://www.google.com/generate_204", { mode: "no-cors" }); })
