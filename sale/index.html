@@ -167,7 +167,7 @@ function won(n) { return Number(n).toLocaleString("ko-KR") + "원"; }
 <!-- 상세 -->
 <section id="detail" class="hidden"></section>
 
-<footer class="foot hidden" id="foot"><b>LUMER BRIDAL</b>루메르브라이덜 <a href="tel:07042781324">070-4278-1324</a><br>본 페이지는 업계 관계자 전용입니다</footer>
+<footer class="foot hidden" id="foot">루메르브라이덜 <a href="tel:07042781324">070-4278-1324</a><br>본 페이지는 업계 관계자 전용입니다</footer>
 
 <div class="bar hidden" id="bar"><a id="kakao" href="#" target="_blank" rel="noopener">KAKAO<span>채널로 문의하기</span></a></div>
 
@@ -274,10 +274,11 @@ function won(n) { return Number(n).toLocaleString("ko-KR") + "원"; }
     if (!d.sold) {
       var s4 = section("DELIVERY & SHOWROOM");
       var dl2 = el("dl", "rows");
-      [["수령 방법", "택배수령 및 쇼룸 방문수령 선택해서 가능"],
-       ["택배비", "+3,000원 발생"],
-       ["쇼룸 방문", "쇼룸 방문에서 직접 보시거나 피팅 원하실 경우 수요일, 목요일 오전 10시부터 18시까지 가능해요."],
-       ["피팅비", "3벌 80,000원 발생됩니다."]].forEach(function (r) {
+      [["수령 방법", "택배 수령 또는 쇼룸 방문 수령 중 선택하실 수 있습니다."],
+       ["택배 배송", "택배 수령 시 배송비 3,000원이 추가됩니다."],
+       ["쇼룸 방문", "상품을 직접 확인하시거나 피팅을 원하시는 경우, 쇼룸 방문이 가능합니다."],
+       ["방문 가능 시간", "수요일 · 목요일\n오전 10시 – 오후 6시"],
+       ["피팅 비용", "3벌 기준 80,000원이 발생합니다."]].forEach(function (r) {
         var row = el("div", "row"); row.appendChild(el("dt", null, r[0])); row.appendChild(el("dd", null, r[1])); dl2.appendChild(row);
       });
       s4.appendChild(dl2); body.appendChild(s4);
