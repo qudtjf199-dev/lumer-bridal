@@ -59,6 +59,7 @@ main{max-width:440px;margin:0 auto;padding:0 28px}
 .step button{width:30px;height:30px;border:1px solid var(--edge);background:#fff;color:var(--ink);font-size:14px;font-weight:300;font-family:var(--en);cursor:pointer;padding:0}
 .step span{min-width:26px;text-align:center;font-family:var(--logo);font-size:12px;font-weight:600}
 .note{margin-top:26px}
+.note .f+.f{margin-top:16px}
 .note label{display:block;font-family:var(--ko);font-size:11px;color:var(--sub);margin:0 1px 7px}
 .note input{width:100%;height:38px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-family:var(--ko);font-size:16px;padding:0 11px;border-radius:0;outline:none}
 .note input:focus{border-color:var(--ink)}
@@ -85,8 +86,14 @@ main{max-width:440px;margin:0 auto;padding:0 28px}
   </div>
   <div class="list" id="list"></div>
   <div class="note">
-    <label for="memo">요청사항 (선택)</label>
-    <input id="memo" maxlength="60" autocomplete="off" placeholder="예) 샷 연하게">
+    <div class="f">
+      <label for="who">신부님 성함</label>
+      <input id="who" maxlength="20" autocomplete="off" placeholder="성함을 입력해 주세요">
+    </div>
+    <div class="f">
+      <label for="memo">요청사항 (선택)</label>
+      <input id="memo" maxlength="60" autocomplete="off" placeholder="예) 샷 연하게">
+    </div>
   </div>
   <div class="err" id="err"></div>
 </main>
@@ -150,8 +157,10 @@ function summary() {
 
 $("send").onclick = function () {
   var err = $("err"); err.textContent = "";
+  var who = $("who").value.trim();
+  if (!who) { err.textContent = "신부님 성함을 입력해 주세요."; $("who").focus(); return; }
   var memo = $("memo").value.trim();
-  var body = summary().join("\n") + (memo ? "\n\n요청: " + memo : "");
+  var body = "신부님: " + who + "\n" + summary().join("\n") + (memo ? "\n\n요청: " + memo : "");
   var btn = $("send"); btn.disabled = true; btn.textContent = "SENDING…";
   var sent = false, pending = 0, reasons = [];
   var done = function () {
