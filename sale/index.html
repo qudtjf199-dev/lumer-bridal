@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>LUMER BRIDAL | Sample Sale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Montserrat:wght@600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 링크의 ?k=값이 맞지 않으면 화면을 보여주지 않고 홈으로 보냅니다 */
+html{visibility:hidden}
+html.ok{visibility:visible}
+:root{--ink:#111;--sub:#9a9a96;--mid:#666662;--line:#e8e8e5;--panel:#f8f8f6;--edge:#dcdcd8;--red:#a4524d;
+--en:"Inter","Helvetica Neue",Arial,sans-serif;--logo:"Montserrat","Inter",Arial,sans-serif;--ko:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--en),var(--ko);padding:env(safe-area-inset-top,0) 0 calc(40px + env(safe-area-inset-bottom,0))}
+button{font-family:inherit}
+header{text-align:center;padding:30px 16px 20px;border-bottom:1px solid var(--line)}
+header a{color:var(--ink);text-decoration:none;display:inline-block}
+header h1{margin:0;font-family:var(--logo);font-weight:700;font-size:14px;letter-spacing:.46em;padding-left:.46em}
+.hidden{display:none!important}
+
+/* ===== 비밀번호 화면 ===== */
+#gate{max-width:360px;margin:0 auto;padding:110px 28px 0;text-align:center}
+#gate .eyebrow{font-size:10px;letter-spacing:.4em;padding-left:.4em;color:var(--sub);font-weight:500}
+#gate .title{margin-top:8px;font-size:13px;font-weight:500;letter-spacing:.3em;padding-left:.3em}
+#gate p{font-family:var(--ko);font-size:12px;color:var(--sub);margin:26px 0 18px;line-height:1.8}
+#gate input{width:100%;height:46px;border:1px solid var(--edge);background:var(--panel);color:var(--ink);font-size:16px;font-family:var(--ko);padding:0 14px;border-radius:0;outline:none;text-align:center;letter-spacing:.12em}
+#gate input:focus{border-color:var(--ink);background:#fff}
+#gate button{margin-top:10px;width:100%;border:0;background:var(--ink);color:#fff;font-family:var(--logo);font-weight:600;font-size:11px;letter-spacing:.34em;text-indent:.34em;padding:16px;cursor:pointer}
+#gate .err{min-height:16px;margin-top:14px;font-family:var(--ko);font-size:11px;color:var(--red)}
+
+/* ===== 목록 ===== */
+main{max-width:760px;margin:0 auto;padding:0 18px}
+.head{text-align:center;padding:34px 0 22px}
+.eyebrow{font-size:10px;letter-spacing:.4em;padding-left:.4em;color:var(--sub);font-weight:500}
+.title{margin-top:8px;font-size:13px;font-weight:500;letter-spacing:.3em;padding-left:.3em}
+.lead{margin-top:14px;font-family:var(--ko);font-size:11px;color:var(--sub);line-height:1.8}
+.notice{border:1px solid var(--line);background:var(--panel);padding:16px 18px;margin:0 0 26px;font-family:var(--ko);font-size:12px;line-height:1.9;color:var(--mid)}
+.notice b{color:var(--ink);font-weight:500}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:26px 12px;border-top:1px solid var(--ink);padding-top:22px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr);gap:30px 16px}}
+.card{cursor:pointer;display:block;color:inherit;text-decoration:none}
+.thumb{position:relative;aspect-ratio:3/4;background:var(--panel);overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:var(--logo);font-size:10px;letter-spacing:.3em;color:#c4c4c0}
+.badge{position:absolute;left:0;top:0;background:var(--ink);color:#fff;font-family:var(--logo);font-size:9px;font-weight:600;letter-spacing:.2em;padding:6px 9px}
+.card.sold .thumb img,.card.sold .thumb .ph{opacity:.35}
+.card.sold .badge{background:var(--sub)}
+.sold-mark{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--logo);font-weight:700;font-size:13px;letter-spacing:.4em;color:var(--ink)}
+.cname{margin-top:11px;font-family:var(--ko);font-size:13px;font-weight:500;line-height:1.5}
+.cprice{margin-top:4px;font-family:var(--en);font-size:12px;display:flex;gap:7px;align-items:baseline;flex-wrap:wrap}
+.cprice .orig{color:var(--sub);text-decoration:line-through;font-size:11px}
+.cprice .now{font-weight:500}
+.card.sold .cprice .now{color:var(--sub)}
+
+/* ===== 상세 ===== */
+#detail{max-width:560px;margin:0 auto;padding:0 0 20px}
+.back{display:inline-block;margin:18px 18px 4px;border:0;background:none;font-family:var(--logo);font-size:10px;font-weight:600;letter-spacing:.3em;color:var(--ink);cursor:pointer;padding:6px 0}
+.gallery{position:relative}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:3/4;background:var(--panel)}
+.slide img{width:100%;height:100%;object-fit:cover;display:block}
+.count{position:absolute;right:14px;bottom:12px;background:rgba(255,255,255,.9);font-family:var(--logo);font-size:10px;font-weight:600;letter-spacing:.15em;padding:5px 9px}
+.dbody{padding:0 22px}
+.dno{margin-top:26px;font-size:10px;letter-spacing:.4em;color:var(--sub);font-weight:500}
+.dname{margin-top:8px;font-family:var(--ko);font-size:18px;font-weight:500;line-height:1.5}
+.dprice{margin-top:12px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.dprice .orig{color:var(--sub);text-decoration:line-through;font-size:13px}
+.dprice .now{font-size:22px;font-weight:500}
+.dprice .off{font-size:12px;color:var(--red);font-weight:500}
+.dstatus{margin-top:10px;display:inline-block;font-family:var(--logo);font-size:10px;font-weight:600;letter-spacing:.25em;border:1px solid var(--ink);padding:6px 10px}
+.dstatus.sold{border-color:var(--sub);color:var(--sub)}
+.sec{margin-top:30px;border-top:1px solid var(--ink)}
+.sec h3{margin:0;padding:16px 0 4px;font-family:var(--logo);font-size:10px;font-weight:600;letter-spacing:.35em;color:var(--ink)}
+.rows{margin:0;padding:0}
+.row{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-family:var(--ko);font-size:13px;line-height:1.7}
+.row dt{flex:0 0 76px;color:var(--sub)}
+.row dd{margin:0;flex:1;white-space:pre-line}
+.desc{padding:14px 0 4px;font-family:var(--ko);font-size:13px;line-height:1.9;color:var(--mid);white-space:pre-line}
+.steps{margin:0;padding:12px 0 0;list-style:none;font-family:var(--ko);font-size:13px;line-height:1.9;counter-reset:s}
+.steps li{counter-increment:s;padding-left:26px;position:relative;margin-bottom:6px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;font-family:var(--logo);font-weight:600;font-size:12px}
+.form{margin-top:14px;border:1px solid var(--edge);background:var(--panel);padding:16px 18px;font-family:var(--ko);font-size:13px;line-height:2;white-space:pre-line}
+.copy{margin-top:10px;width:100%;border:1px solid var(--ink);background:#fff;color:var(--ink);font-family:var(--logo);font-weight:600;font-size:10px;letter-spacing:.3em;text-indent:.3em;padding:14px;cursor:pointer}
+.warn{margin-top:14px;padding:14px 16px;border:1px solid var(--line);font-family:var(--ko);font-size:12px;line-height:1.9;color:var(--mid)}
+.warn b{color:var(--red);font-weight:500}
+.empty{padding:60px 0;text-align:center;font-family:var(--ko);font-size:13px;color:var(--sub)}
+</style>
+</head>
+<body>
+
+<script>
+// ===== 설정: 여기만 수정하세요 =====
+var KEY = "s4k9m2x7";                             // 링크 주소 뒤에 붙는 ?k=값 (바꿔도 됨)
+var PASSWORD = "lumer2026";                       // 업계 분들께 알려줄 비밀번호
+var KAKAO_CHANNEL = "루메르브라이덜";              // 카카오 채널 검색어
+var SHOP_NAME = "루메르 브라이덜";
+
+// 드레스 목록. 한 벌 = { ... } 한 덩어리. 번호(no)는 겹치지 않게 적어주세요.
+// images : 사진 파일 경로 (index.html 옆 sample 폴더에 올리고 아래처럼 적으세요). 비워두면 "PHOTO" 빈칸으로 보입니다.
+// price  : 판매가(원), orig : 정가(원, 없으면 지우세요)
+// sold   : true 로 바꾸면 SOLD OUT 처리됩니다.
+// info   : 상세페이지의 표. 항목은 자유롭게 추가/삭제하세요.
+// ※ 아래 4벌은 모두 '예시'입니다. 실제 드레스 정보로 바꿔주세요.
+var DRESSES = [
+  { no: 1, name: "예시 드레스 A (A라인 레이스)", price: 700000, orig: 2500000, sold: false,
+    images: [],   // 예) ["sample/1-1.jpg", "sample/1-2.jpg", "sample/1-3.jpg"]
+    info: { "사이즈": "55 (FREE 조절 가능)", "소재": "레이스 / 튤", "상태": "샘플 착용 소량, 세탁 완료", "비고": "베일 미포함" },
+    desc: "상세 설명을 여기에 적어주세요.\n줄바꿈도 그대로 보입니다." },
+  { no: 2, name: "예시 드레스 B (머메이드 새틴)", price: 900000, orig: 3200000, sold: false,
+    images: [],
+    info: { "사이즈": "44", "소재": "새틴", "상태": "택 없는 새 제품급", "비고": "" },
+    desc: "" },
+  { no: 3, name: "예시 드레스 C (볼가운 튤)", price: 600000, orig: 2200000, sold: true,
+    images: [],
+    info: { "사이즈": "66", "소재": "튤 / 비즈", "상태": "착용감 있음", "비고": "" },
+    desc: "" },
+  { no: 4, name: "예시 드레스 D (미카도)", price: 800000, orig: 2800000, sold: false,
+    images: [],
+    info: { "사이즈": "55", "소재": "미카도", "상태": "깨끗함", "비고": "" },
+    desc: "" }
+];
+// ====================================
+
+if (new URLSearchParams(location.search).get("k") !== KEY) { location.replace("/"); }
+else { document.documentElement.className = "ok"; }
+
+var $ = function (id) { return document.getElementById(id); };
+function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function won(n) { return Number(n).toLocaleString("ko-KR") + "원"; }
+</script>
+
+<header><a href="/" aria-label="LUMER BRIDAL 홈"><h1>LUMER BRIDAL</h1></a></header>
+
+<!-- 비밀번호 -->
+<section id="gate">
+  <div class="eyebrow">FOR PARTNERS ONLY</div>
+  <div class="title">SAMPLE SALE</div>
+  <p>업계 관계자 분들께만 공개되는 페이지입니다.<br>안내받은 비밀번호를 입력해 주세요.</p>
+  <input id="pw" type="password" autocomplete="off" placeholder="비밀번호" aria-label="비밀번호">
+  <button id="enter" type="button">ENTER</button>
+  <div class="err" id="gerr"></div>
+</section>
+
+<!-- 목록 -->
+<main id="list" class="hidden">
+  <div class="head">
+    <div class="eyebrow">LUMER BRIDAL</div>
+    <div class="title">SAMPLE SALE</div>
+    <div class="lead">드레스를 눌러 사진과 상세 정보를 확인해 주세요</div>
+  </div>
+  <div class="notice" id="notice"></div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<!-- 상세 -->
+<section id="detail" class="hidden"></section>
+
+<script>
+(function () {
+  var KEY = "lumer_sale_ok";
+
+  function unlocked() { try { return sessionStorage.getItem(KEY) === "1"; } catch (e) { return false; } }
+  function setUnlocked() { try { sessionStorage.setItem(KEY, "1"); } catch (e) {} }
+
+  function tryEnter() {
+    if ($("pw").value.trim() === PASSWORD) { setUnlocked(); $("gerr").textContent = ""; route(); }
+    else { $("gerr").textContent = "비밀번호가 맞지 않습니다."; $("pw").select(); }
+  }
+  $("enter").onclick = tryEnter;
+  $("pw").onkeydown = function (e) { if (e.key === "Enter") tryEnter(); };
+
+  function thumb(d) {
+    var t = el("div", "thumb");
+    if (d.images && d.images.length) { var im = el("img"); im.src = d.images[0]; im.alt = d.name; im.loading = "lazy"; t.appendChild(im); }
+    else t.appendChild(el("div", "ph", "PHOTO"));
+    t.appendChild(el("div", "badge", "NO." + d.no));
+    if (d.sold) t.appendChild(el("div", "sold-mark", "SOLD OUT"));
+    return t;
+  }
+
+  function priceBox(d, cls) {
+    var p = el("div", cls);
+    if (d.orig) p.appendChild(el("span", "orig", won(d.orig)));
+    p.appendChild(el("span", "now", won(d.price)));
+    if (cls === "dprice" && d.orig && d.orig > d.price)
+      p.appendChild(el("span", "off", Math.round((1 - d.price / d.orig) * 100) + "% OFF"));
+    return p;
+  }
+
+  function renderNotice() {
+    var n = $("notice"); n.textContent = "";
+    var a = el("div"); a.appendChild(el("b", null, "구매 방법 ")); a.appendChild(document.createTextNode("카카오 채널 “" + KAKAO_CHANNEL + "” 검색 후 구매 양식을 보내주세요."));
+    var b = el("div"); b.appendChild(el("b", null, "결제 ")); b.appendChild(document.createTextNode("계좌이체만 가능합니다."));
+    var c = el("div"); c.appendChild(el("b", null, "교환·환불 ")); c.appendChild(document.createTextNode("불가합니다."));
+    n.appendChild(a); n.appendChild(b); n.appendChild(c);
+  }
+
+  function renderList() {
+    renderNotice();
+    var g = $("grid"); g.textContent = "";
+    if (!DRESSES.length) { g.appendChild(el("div", "empty", "준비된 드레스가 없습니다.")); return; }
+    DRESSES.forEach(function (d) {
+      var a = el("a", "card" + (d.sold ? " sold" : ""));
+      a.href = "#/d/" + d.no;
+      a.appendChild(thumb(d));
+      a.appendChild(el("div", "cname", d.name));
+      a.appendChild(priceBox(d, "cprice"));
+      g.appendChild(a);
+    });
+  }
+
+  function section(title) { var s = el("div", "sec"); s.appendChild(el("h3", null, title)); return s; }
+
+  function renderDetail(d) {
+    var box = $("detail"); box.textContent = "";
+    var back = el("button", "back", "← LIST"); back.type = "button";
+    back.onclick = function () { location.hash = "#/"; };
+    box.appendChild(back);
+
+    var imgs = d.images && d.images.length ? d.images : [null];
+    var gal = el("div", "gallery"), slides = el("div", "slides");
+    imgs.forEach(function (src) {
+      var s = el("div", "slide");
+      if (src) { var im = el("img"); im.src = src; im.alt = d.name; s.appendChild(im); }
+      else s.appendChild(el("div", "ph", "PHOTO"));
+      slides.appendChild(s);
+    });
+    gal.appendChild(slides);
+    if (imgs.length > 1) {
+      var cnt = el("div", "count", "1 / " + imgs.length); gal.appendChild(cnt);
+      slides.addEventListener("scroll", function () {
+        var i = Math.round(slides.scrollLeft / slides.clientWidth) + 1;
+        cnt.textContent = i + " / " + imgs.length;
+      });
+    }
+    box.appendChild(gal);
+
+    var body = el("div", "dbody");
+    body.appendChild(el("div", "dno", "NO." + d.no));
+    body.appendChild(el("div", "dname", d.name));
+    body.appendChild(priceBox(d, "dprice"));
+    body.appendChild(el("div", "dstatus" + (d.sold ? " sold" : ""), d.sold ? "SOLD OUT" : "AVAILABLE"));
+
+    var rows = []; for (var k in (d.info || {})) if (d.info[k]) rows.push([k, d.info[k]]);
+    if (rows.length) {
+      var s1 = section("DETAIL"), dl = el("dl", "rows");
+      rows.forEach(function (r) { var row = el("div", "row"); row.appendChild(el("dt", null, r[0])); row.appendChild(el("dd", null, r[1])); dl.appendChild(row); });
+      s1.appendChild(dl); body.appendChild(s1);
+    }
+    if (d.desc) { var s2 = section("INFO"); s2.appendChild(el("div", "desc", d.desc)); body.appendChild(s2); }
+
+    var s3 = section("HOW TO BUY");
+    if (d.sold) {
+      s3.appendChild(el("div", "desc", "이 드레스는 판매가 완료되었습니다."));
+    } else {
+      var ol = el("ol", "steps");
+      ol.appendChild(el("li", null, "카카오톡에서 채널 “" + KAKAO_CHANNEL + "”을 검색해 주세요."));
+      ol.appendChild(el("li", null, "아래 구매 양식을 복사해 채널로 보내주세요."));
+      ol.appendChild(el("li", null, "확인 후 계좌 안내를 드립니다. (계좌이체만 가능)"));
+      s3.appendChild(ol);
+      var formText = "상호명 : \n구매 드레스 : " + d.no + "번 드레스";
+      s3.appendChild(el("div", "form", formText));
+      var cp = el("button", "copy", "COPY FORM"); cp.type = "button";
+      cp.onclick = function () { copyText(formText, cp); };
+      s3.appendChild(cp);
+    }
+    var w = el("div", "warn"); w.appendChild(el("b", null, "계좌이체만 가능 · 교환 및 환불 불가")); w.appendChild(document.createElement("br"));
+    w.appendChild(document.createTextNode("샘플 상품 특성상 교환 및 환불이 어렵습니다. 사진과 상세 정보를 충분히 확인하신 후 구매해 주세요."));
+    s3.appendChild(w);
+    body.appendChild(s3);
+    box.appendChild(body);
+  }
+
+  function copyText(text, btn) {
+    function done() { var o = btn.textContent; btn.textContent = "COPIED ✓"; setTimeout(function () { btn.textContent = o; }, 1600); }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, fallback); }
+    else fallback();
+    function fallback() {
+      var t = document.createElement("textarea"); t.value = text; t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.focus(); t.select();
+      try { document.execCommand("copy"); done(); } catch (e) { btn.textContent = "길게 눌러 직접 복사해 주세요"; }
+      document.body.removeChild(t);
+    }
+  }
+
+  function route() {
+    var gate = $("gate"), list = $("list"), det = $("detail");
+    if (!unlocked()) { gate.classList.remove("hidden"); list.classList.add("hidden"); det.classList.add("hidden"); return; }
+    gate.classList.add("hidden");
+    var m = location.hash.match(/^#\/d\/(\d+)$/);
+    var d = m && DRESSES.filter(function (x) { return String(x.no) === m[1]; })[0];
+    if (d) { renderDetail(d); list.classList.add("hidden"); det.classList.remove("hidden"); }
+    else { renderList(); det.classList.add("hidden"); list.classList.remove("hidden"); }
+    window.scrollTo(0, 0);
+  }
+
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+</body>
+</html>
