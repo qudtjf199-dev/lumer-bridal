@@ -55,6 +55,7 @@ main{max-width:760px;margin:0 auto;padding:0 18px}
 .card.sold .badge{background:var(--sub)}
 .sold-mark{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--logo);font-weight:700;font-size:13px;letter-spacing:.4em;color:var(--ink)}
 .cname{margin-top:11px;font-family:var(--ko);font-size:13px;font-weight:500;line-height:1.5}
+.pct{color:var(--red);font-size:.82em;font-weight:500;white-space:nowrap}
 .cprice{margin-top:4px;font-family:var(--en);font-size:12px;display:flex;gap:7px;align-items:baseline;flex-wrap:wrap}
 .cprice .orig{color:var(--sub);text-decoration:line-through;font-size:11px}
 .cprice .now{font-weight:500}
@@ -124,14 +125,14 @@ var KAKAO_URL = "https://pf.kakao.com/_qVkGX/chat";                             
 var SHOP_NAME = "루메르 브라이덜";
 
 // 드레스 목록. 한 벌 = { ... } 한 덩어리. 번호(no)는 겹치지 않게 적어주세요.
-// images : 사진 파일 경로 (index.html 옆 sample 폴더에 올리고 아래처럼 적으세요). 비워두면 "PHOTO" 빈칸으로 보입니다.
+// images : 사진 파일 이름 (index.html과 같은 폴더에 올리고 아래처럼 적으세요). 비워두면 "PHOTO" 빈칸으로 보입니다.
 // price  : 판매가(원), orig : 정가(원, 없으면 지우세요)
 // sold   : true 로 바꾸면 SOLD OUT 처리됩니다.
 // info   : 상세페이지의 표. 항목은 자유롭게 추가/삭제하세요.
 // ※ 아래 4벌은 모두 '예시'입니다. 실제 드레스 정보로 바꿔주세요.
 var DRESSES = [
   { no: 1, name: "플리츠 드레스", price: 700000, orig: 3500000, sold: false,
-    images: ["sample/1-1.jpg", "sample/1-2.jpg", "sample/1-3.jpg", "sample/1-4.jpg"],
+    images: ["no1-1.jpg", "no1-2.jpg", "no1-3.jpg", "no1-4.jpg"],
     info: {} }
 ];
 // ====================================
@@ -194,19 +195,26 @@ function won(n) { return Number(n).toLocaleString("ko-KR") + "원"; }
 
   function thumb(d) {
     var t = el("div", "thumb");
-    if (d.images && d.images.length) { var im = el("img"); im.src = d.images[0]; im.alt = d.name; im.loading = "lazy"; t.appendChild(im); }
+    if (d.images && d.images.length) { var im = el("img"); im.alt = ""; im.loading = "lazy"; fallback(im); im.src = d.images[0]; t.appendChild(im); }
     else t.appendChild(el("div", "ph", "PHOTO"));
     t.appendChild(el("div", "badge", "NO." + d.no));
     if (d.sold) t.appendChild(el("div", "sold-mark", "SOLD OUT"));
     return t;
   }
 
+  function fallback(im) { im.onerror = function () { var ph = el("div", "ph", "PHOTO"); if (im.parentNode) im.parentNode.replaceChild(ph, im); }; }
+
+  function pct(d) { return d.orig && d.orig > d.price ? Math.round((1 - d.price / d.orig) * 100) : 0; }
+  function nameBox(d, cls) {
+    var n = el("div", cls); n.appendChild(document.createTextNode(d.name));
+    if (pct(d)) { n.appendChild(document.createTextNode(" ")); n.appendChild(el("span", "pct", pct(d) + "% OFF")); }
+    return n;
+  }
+
   function priceBox(d, cls) {
     var p = el("div", cls);
     if (d.orig) p.appendChild(el("span", "orig", won(d.orig)));
     p.appendChild(el("span", "now", won(d.price)));
-    if (cls === "dprice" && d.orig && d.orig > d.price)
-      p.appendChild(el("span", "off", Math.round((1 - d.price / d.orig) * 100) + "% OFF"));
     return p;
   }
 
@@ -217,7 +225,7 @@ function won(n) { return Number(n).toLocaleString("ko-KR") + "원"; }
       var a = el("a", "card" + (d.sold ? " sold" : ""));
       a.href = "#/d/" + d.no;
       a.appendChild(thumb(d));
-      a.appendChild(el("div", "cname", d.name));
+      a.appendChild(nameBox(d, "cname"));
       a.appendChild(priceBox(d, "cprice"));
       g.appendChild(a);
     });
@@ -235,7 +243,7 @@ function won(n) { return Number(n).toLocaleString("ko-KR") + "원"; }
     var gal = el("div", "gallery"), slides = el("div", "slides");
     imgs.forEach(function (src) {
       var s = el("div", "slide");
-      if (src) { var im = el("img"); im.src = src; im.alt = d.name; s.appendChild(im); }
+      if (src) { var im = el("img"); im.alt = ""; fallback(im); im.src = src; s.appendChild(im); }
       else s.appendChild(el("div", "ph", "PHOTO"));
       slides.appendChild(s);
     });
@@ -251,7 +259,7 @@ function won(n) { return Number(n).toLocaleString("ko-KR") + "원"; }
 
     var body = el("div", "dbody");
     body.appendChild(el("div", "dno", "NO." + d.no));
-    body.appendChild(el("div", "dname", d.name));
+    body.appendChild(nameBox(d, "dname"));
     body.appendChild(priceBox(d, "dprice"));
     if (d.sold) body.appendChild(el("div", "dstatus sold", "SOLD OUT"));
 
