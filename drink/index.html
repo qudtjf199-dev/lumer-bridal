@@ -152,18 +152,20 @@ $("send").onclick = function () {
   var memo = $("memo").value.trim();
   var body = summary().join("\n") + (memo ? "\n\n요청: " + memo : "");
   var btn = $("send"); btn.disabled = true; btn.textContent = "SENDING…";
-  fetch("https://ntfy.sh/", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ topic: TOPIC, title: "☕ 음료 주문", message: body, tags: ["coffee"], priority: 4 })
-  }).then(function (res) {
-    if (!res.ok) throw new Error(res.status);
+  // 사전 확인(preflight)이 필요 없는 단순 요청으로 전송 (확장프로그램/네트워크 영향 최소화)
+  var url = "https://ntfy.sh/" + encodeURIComponent(TOPIC) +
+    "?title=" + encodeURIComponent("☕ 음료 주문") + "&priority=4&tags=coffee";
+  var fail = function (why) {
+    err.textContent = "전송에 실패했습니다. 직원에게 말씀해 주세요. (" + why + ")";
+    render();
+  };
+  fetch(url, { method: "POST", body: body }).then(function (res) {
+    if (!res.ok) { fail("HTTP " + res.status); return; }
     $("sum").textContent = "주문이 접수되었습니다.\n잠시만 기다려주세요🙏🏻\n\n" + body;
     $("order").style.display = "none"; $("bar").style.display = "none"; $("done").style.display = "block";
     window.scrollTo(0, 0);
-  }).catch(function () {
-    err.textContent = "전송에 실패했습니다. 직원에게 말씀해 주세요.";
-    render();
+  }).catch(function (e) {
+    fail("네트워크 " + (e && e.name ? e.name : "오류"));
   });
 };
 
