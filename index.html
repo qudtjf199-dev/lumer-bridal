@@ -431,10 +431,11 @@
   .board-head{border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:13px 6px;font-size:10.5px;letter-spacing:0.2em;color:var(--stone);font-weight:600;text-transform:uppercase;}
   .board-head span:first-child,.board-row .b-no{text-align:center;}
   .board-head span:last-child,.board-row .b-status{justify-self:center;}
+  .board-head span:nth-child(2){justify-self:start;width:58px;text-align:center;}
   .board-row{width:100%;padding:20px 6px;border-bottom:1px solid var(--line);text-align:left;color:var(--ink);transition:background .2s ease;}
   .board-row:hover{background:var(--paper);}
   .b-no{font-size:13px;color:var(--stone);}
-  .b-title{display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:600;line-height:1.5;min-width:0;}
+  .b-title{display:flex;align-items:center;gap:22px;font-size:14.5px;font-weight:600;line-height:1.5;min-width:0;}
   .b-title em{font-style:normal;flex:0 0 auto;font-size:8.5px;letter-spacing:0.12em;font-weight:500;color:var(--stone);border:1px solid var(--line);padding:1px 5px 1px 6px;line-height:1.5;min-width:58px;text-align:center;}
   .b-title span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
   .b-status{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:600;letter-spacing:0.02em;color:var(--ink);}
@@ -462,14 +463,33 @@
   .v-cta span{font-size:17px;font-weight:400;}
   .v-back{display:block;margin:32px auto 0;font-size:12px;letter-spacing:0.18em;font-weight:600;border:1px solid var(--ink);padding:13px 34px;color:var(--ink);transition:all .2s ease;}
   .v-back:hover{background:var(--ink);color:var(--white);}
+  /* 메뉴(카테고리)와 제목 사이 간격 */
+  .page-section{padding-top:0 !important;}
+  .page-head{padding-top:228px !important;}
+  @media (max-width:900px){.page-head{padding-top:194px !important;}}
   @media (max-width:560px){
-    .board-head{display:none;}
-    .board-listwrap{border-top:1px solid var(--ink);}
-    .board-head,.board-row{grid-template-columns:34px 1fr;}
-    .board-row{padding:18px 2px;row-gap:5px;}
-    .board-row .b-no{grid-row:1 / span 2;text-align:left;}
-    .board-row .b-status{grid-column:2;justify-self:start;font-size:11.5px;}
-    .b-title span{white-space:normal;}
+    .board-head,.board-row{grid-template-columns:30px 1fr 68px;column-gap:8px;}
+    .board-head{padding:11px 2px;font-size:9.5px;letter-spacing:0.14em;}
+    .board-row{padding:17px 2px;}
+    .b-no{font-size:12px;}
+    .board-head span:nth-child(2){width:46px;}
+    .b-title{gap:14px;font-size:13.5px;}
+    .b-title em{min-width:46px;font-size:7.5px;padding:1px 3px 1px 4px;letter-spacing:0.08em;}
+    .b-title span{white-space:normal;word-break:keep-all;}
+    .b-status{font-size:11px;gap:5px;}
+  }
+
+  /* ---------- 하단 TEL/INSTA/ADDRESS 고정 + 첫 화면 스크롤 없음 ---------- */
+  body footer,body.is-home footer{position:fixed;left:0;right:0;bottom:0;z-index:95;background:var(--white);padding:12px 0 14px;margin:0;}
+  body{padding-bottom:64px;}
+  html:has(body.is-home),body.is-home{overflow:hidden;height:100%;}
+  body.is-home{padding-bottom:0;}
+  body.is-home .hero{height:100vh;height:100svh;padding:0 0 56px;box-sizing:border-box;}
+  .floating-icons{bottom:68px !important;}
+  @media (max-width:600px){
+    body{padding-bottom:78px;}
+    body.is-home .hero{padding-bottom:70px;}
+    .floating-icons,body.is-home .floating-icons{bottom:82px !important;}
   }
 </style>
 </head>
@@ -666,7 +686,7 @@
 
   <!-- ================= CONTACT (own page-state, opened in a new tab via #contact) ================= -->
   <section id="contact" class="page-section" style="background:var(--white);display:none;padding-bottom:100px;">
-    <div style="padding:150px 0 60px;text-align:center;">
+    <div class="page-head" style="padding:150px 0 60px;text-align:center;">
       <h1 style="font-family:'Pretendard Variable','Pretendard',sans-serif;font-style:normal;font-weight:700;letter-spacing:0.08em;font-size:clamp(18px,2vw,22px);">CONTACT</h1>
     </div>
     <div class="wrap" style="text-align:center;">
